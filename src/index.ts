@@ -11,7 +11,8 @@ import type { ServiceResponse } from "./types/response.js";
 import {
   findProductById,
   updateStock,
-  getAvailableProducts
+  getAvailableProducts,
+  searchProducts
 } from "./services/product.service.js";
 
 import { calculateOrderTotal } from "./services/order.service.js";
@@ -45,6 +46,10 @@ const products: Product[] = [
 const availableProducts = getAvailableProducts(products);
 
 console.log("Productos disponibles:", availableProducts);
+
+const searchedProducts = searchProducts(products, "laptop");
+
+console.log("Resultado de búsqueda:", searchedProducts);
 
 const customer: Customer = {
   id: 1,

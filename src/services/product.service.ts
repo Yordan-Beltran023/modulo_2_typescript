@@ -35,3 +35,14 @@ export function getAvailableProducts(
     (product) => product.available === true
   );
 }
+
+export function searchProducts(
+  products: Product[],
+  term: string
+): Product[] {
+  const searchTerm = term.toLowerCase();
+
+  return products.filter((product) =>
+    product.name.toLowerCase().includes(searchTerm)
+  );
+}
