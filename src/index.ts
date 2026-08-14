@@ -121,8 +121,8 @@ console.log(
 
 const customer: Customer = {
   id: 1,
-  name: "Carlos Martínez",
-  email: "carlos@example.com"
+  name: "Yordan Beltran",
+  email: "hernandomendezlol@gmail.com"
 };
 
 // ==============================
