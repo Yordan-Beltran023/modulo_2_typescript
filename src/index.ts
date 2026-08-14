@@ -10,7 +10,8 @@ import type { ServiceResponse } from "./types/response.js";
 
 import {
   findProductById,
-  updateStock
+  updateStock,
+  getAvailableProducts
 } from "./services/product.service.js";
 
 import { calculateOrderTotal } from "./services/order.service.js";
@@ -19,6 +20,7 @@ const products: Product[] = [
   {
     id: 1,
     name: "Laptop",
+    description: "Equipo portátil de 16 GB de RAM",
     price: 2800000,
     stock: 5,
     available: true
@@ -33,11 +35,16 @@ const products: Product[] = [
   {
     id: 3,
     name: "Mouse",
+    description: "Mouse inalámbrico",
     price: 80000,
     stock: 20,
     available: true
   }
 ];
+
+const availableProducts = getAvailableProducts(products);
+
+console.log("Productos disponibles:", availableProducts);
 
 const customer: Customer = {
   id: 1,

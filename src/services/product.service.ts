@@ -27,3 +27,11 @@ export function updateStock(
     available: newStock > 0
   };
 }
+
+export function getAvailableProducts(
+  products: Product[]
+): Product[] {
+  return products.filter(
+    (product) => product.available === true
+  );
+}
