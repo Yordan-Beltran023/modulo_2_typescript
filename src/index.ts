@@ -1,5 +1,6 @@
 import type { Product } from "./models/product.js";
 import type { Customer } from "./models/customer.js";
+
 import {
   PaymentMethod,
   type Order,
@@ -12,12 +13,14 @@ import {
   findProductById,
   updateStock,
   getAvailableProducts,
-  searchProducts
+  searchProducts,
+  getProductCatalog
 } from "./services/product.service.js";
 
 import {
   calculateOrderTotal,
-  updateOrderStatus
+  updateOrderStatus,
+  createOrderItem
 } from "./services/order.service.js";
 
 const products: Product[] = [
@@ -46,13 +49,37 @@ const products: Product[] = [
   }
 ];
 
+// Reto 1
+
 const availableProducts = getAvailableProducts(products);
 
-console.log("Productos disponibles:", availableProducts);
+console.log(
+  "Productos disponibles:",
+  availableProducts
+);
 
-const searchedProducts = searchProducts(products, "laptop");
+// Reto 2
 
-console.log("Resultado de búsqueda:", searchedProducts);
+const searchedProducts = searchProducts(
+  products,
+  "laptop"
+);
+
+console.log(
+  "Resultado de búsqueda:",
+  searchedProducts
+);
+
+// Reto 5
+
+const catalogResponse = getProductCatalog(products);
+
+console.log(
+  "Respuesta del catálogo:",
+  catalogResponse
+);
+
+// Cliente
 
 const customer: Customer = {
   id: 1,
@@ -60,27 +87,25 @@ const customer: Customer = {
   email: "carlos@example.com"
 };
 
+// Buscar productos
+
 const laptop = findProductById(products, 1);
 const mouse = findProductById(products, 3);
 
 if (!laptop || !mouse) {
-  throw new Error("No fue posible construir el pedido");
+  throw new Error(
+    "No fue posible construir el pedido"
+  );
 }
 
+// Reto 4
+
 const items: OrderItem[] = [
-  {
-    productId: laptop.id,
-    productName: laptop.name,
-    unitPrice: laptop.price,
-    quantity: 1
-  },
-  {
-    productId: mouse.id,
-    productName: mouse.name,
-    unitPrice: mouse.price,
-    quantity: 2
-  }
+  createOrderItem(laptop, 1),
+  createOrderItem(mouse, 2)
 ];
+
+// Crear pedido
 
 const order: Order = {
   id: 1,
@@ -91,9 +116,19 @@ const order: Order = {
   total: calculateOrderTotal(items)
 };
 
-const paidOrder = updateOrderStatus(order, "paid");
+// Reto 3
 
-console.log("Pedido actualizado:", paidOrder);
+const paidOrder = updateOrderStatus(
+  order,
+  "paid"
+);
+
+console.log(
+  "Pedido actualizado:",
+  paidOrder
+);
+
+// Respuesta genérica del pedido
 
 const response: ServiceResponse<Order> = {
   success: true,
@@ -101,7 +136,9 @@ const response: ServiceResponse<Order> = {
   data: order
 };
 
-console.dir(response, { depth: null });
+console.dir(response, {
+  depth: null
+});
 
 console.log(
   "Stock laptop luego de vender 1 unidad:",

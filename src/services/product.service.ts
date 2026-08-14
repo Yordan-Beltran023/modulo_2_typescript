@@ -1,4 +1,5 @@
 import type { Product } from "../models/product.js";
+import type { ServiceResponse } from "../types/response.js";
 
 export function findProductById(
   products: Product[],
@@ -45,4 +46,14 @@ export function searchProducts(
   return products.filter((product) =>
     product.name.toLowerCase().includes(searchTerm)
   );
+}
+
+export function getProductCatalog(
+  products: Product[]
+): ServiceResponse<Product[]> {
+  return {
+    success: true,
+    message: "Catálogo obtenido correctamente",
+    data: products
+  };
 }
