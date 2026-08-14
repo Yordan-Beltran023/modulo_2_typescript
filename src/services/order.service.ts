@@ -1,4 +1,8 @@
-import type { OrderItem } from "../models/order.js";
+import type {
+  Order,
+  OrderItem,
+  OrderStatus
+} from "../models/order.js";
 
 export function calculateOrderTotal(
   items: OrderItem[]
@@ -7,4 +11,14 @@ export function calculateOrderTotal(
     (total, item) => total + item.unitPrice * item.quantity,
     0
   );
+}
+
+export function updateOrderStatus(
+  order: Order,
+  status: OrderStatus
+): Order {
+  return {
+    ...order,
+    status
+  };
 }

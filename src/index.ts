@@ -15,7 +15,10 @@ import {
   searchProducts
 } from "./services/product.service.js";
 
-import { calculateOrderTotal } from "./services/order.service.js";
+import {
+  calculateOrderTotal,
+  updateOrderStatus
+} from "./services/order.service.js";
 
 const products: Product[] = [
   {
@@ -87,6 +90,10 @@ const order: Order = {
   paymentMethod: PaymentMethod.CARD,
   total: calculateOrderTotal(items)
 };
+
+const paidOrder = updateOrderStatus(order, "paid");
+
+console.log("Pedido actualizado:", paidOrder);
 
 const response: ServiceResponse<Order> = {
   success: true,
