@@ -10,6 +10,10 @@ import {
 import type { ServiceResponse } from "./types/response.js";
 
 import {
+  describeIdentifier
+} from "./types/identifier.js";
+
+import {
   findProductById,
   updateStock,
   getAvailableProducts,
@@ -22,6 +26,10 @@ import {
   updateOrderStatus,
   createOrderItem
 } from "./services/order.service.js";
+
+// ==============================
+// PRODUCTOS
+// ==============================
 
 const products: Product[] = [
   {
@@ -49,7 +57,10 @@ const products: Product[] = [
   }
 ];
 
-// Reto 1
+// ==============================
+// RETO 1
+// FILTRAR PRODUCTOS DISPONIBLES
+// ==============================
 
 const availableProducts = getAvailableProducts(products);
 
@@ -58,7 +69,10 @@ console.log(
   availableProducts
 );
 
-// Reto 2
+// ==============================
+// RETO 2
+// BUSCAR PRODUCTOS POR NOMBRE
+// ==============================
 
 const searchedProducts = searchProducts(
   products,
@@ -70,7 +84,10 @@ console.log(
   searchedProducts
 );
 
-// Reto 5
+// ==============================
+// RETO 5
+// RESPUESTA DE CATÁLOGO
+// ==============================
 
 const catalogResponse = getProductCatalog(products);
 
@@ -79,7 +96,28 @@ console.log(
   catalogResponse
 );
 
-// Cliente
+// ==============================
+// RETO 6
+// IDENTIFICADOR FLEXIBLE
+// ==============================
+
+const numericIdentifier = describeIdentifier(123);
+
+const textIdentifier = describeIdentifier(
+  "PROD-001"
+);
+
+console.log(
+  numericIdentifier
+);
+
+console.log(
+  textIdentifier
+);
+
+// ==============================
+// CLIENTE
+// ==============================
 
 const customer: Customer = {
   id: 1,
@@ -87,9 +125,12 @@ const customer: Customer = {
   email: "carlos@example.com"
 };
 
-// Buscar productos
+// ==============================
+// BUSCAR PRODUCTOS
+// ==============================
 
 const laptop = findProductById(products, 1);
+
 const mouse = findProductById(products, 3);
 
 if (!laptop || !mouse) {
@@ -98,14 +139,19 @@ if (!laptop || !mouse) {
   );
 }
 
-// Reto 4
+// ==============================
+// RETO 4
+// EVITAR PEDIDO SIN STOCK
+// ==============================
 
 const items: OrderItem[] = [
   createOrderItem(laptop, 1),
   createOrderItem(mouse, 2)
 ];
 
-// Crear pedido
+// ==============================
+// CREAR PEDIDO
+// ==============================
 
 const order: Order = {
   id: 1,
@@ -116,7 +162,10 @@ const order: Order = {
   total: calculateOrderTotal(items)
 };
 
-// Reto 3
+// ==============================
+// RETO 3
+// CAMBIAR ESTADO DEL PEDIDO
+// ==============================
 
 const paidOrder = updateOrderStatus(
   order,
@@ -128,7 +177,10 @@ console.log(
   paidOrder
 );
 
-// Respuesta genérica del pedido
+// ==============================
+// GENERIC
+// RESPUESTA DEL PEDIDO
+// ==============================
 
 const response: ServiceResponse<Order> = {
   success: true,
@@ -140,7 +192,16 @@ console.dir(response, {
   depth: null
 });
 
+// ==============================
+// ACTUALIZAR STOCK
+// ==============================
+
+const updatedLaptop = updateStock(
+  laptop,
+  1
+);
+
 console.log(
   "Stock laptop luego de vender 1 unidad:",
-  updateStock(laptop, 1).stock
+  updatedLaptop.stock
 );

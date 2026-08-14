@@ -15,3 +15,17 @@ export function updateStock(product, quantity) {
         available: newStock > 0
     };
 }
+export function getAvailableProducts(products) {
+    return products.filter((product) => product.available === true);
+}
+export function searchProducts(products, term) {
+    const searchTerm = term.toLowerCase();
+    return products.filter((product) => product.name.toLowerCase().includes(searchTerm));
+}
+export function getProductCatalog(products) {
+    return {
+        success: true,
+        message: "Catálogo obtenido correctamente",
+        data: products
+    };
+}
